@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- sky and grass, same palette as the Into game icon -->
+  <rect width="1024" height="1024" fill="#9CE6F3"/>
+  <rect y="780" width="1024" height="244" fill="#6ECF90"/>
+
+  <!-- badge shadow -->
+  <circle cx="512" cy="552" r="320" fill="#3E9B6E" opacity="0.28"/>
+  <!-- white ring -->
+  <circle cx="512" cy="512" r="320" fill="#FFFFFF"/>
+  <!-- inner disc -->
+  <circle cx="512" cy="512" r="280" fill="#FFE4D4"/>
+
+  <!-- scissors: drawn along the horizontal axis, then tilted and placed in the disc -->
+  <g transform="translate(512 512) rotate(-30) scale(0.74) translate(-470 -512)">
+    <!-- two crossing blades -->
+    <path d="M 500 498 Q 700 470 880 512 Q 700 530 500 526 Z" fill="#A9E3CC" transform="rotate(-7 500 512)"/>
+    <path d="M 500 498 Q 700 470 880 512 Q 700 530 500 526 Z" fill="#A9E3CC" transform="rotate(7 500 512)"/>
+    <!-- handle shanks -->
+    <line x1="400" y1="460" x2="500" y2="512" stroke="#E8784A" stroke-width="42" stroke-linecap="round"/>
+    <line x1="400" y1="564" x2="500" y2="512" stroke="#E8784A" stroke-width="42" stroke-linecap="round"/>
+    <!-- handle rings -->
+    <circle cx="330" cy="420" r="92" fill="none" stroke="#E8784A" stroke-width="46"/>
+    <circle cx="330" cy="604" r="92" fill="none" stroke="#E8784A" stroke-width="46"/>
+    <!-- pivot -->
+    <circle cx="500" cy="512" r="30" fill="#3E9B6E"/>
+  </g>
+</svg>
