@@ -225,7 +225,7 @@
   <!-- 预览 -->
   <div class="section-h needs-image">预览</div>
   <div class="card needs-image" id="stage"><canvas id="preview"></canvas></div>
-  <div class="foot needs-image">绿框为每张的灰色底范围，白边在此基础上向四边外加；红线为分隔线。</div>
+  <div class="foot needs-image">绿框为每张的灰色底范围，白边在此基础上向四边外加；红线为分隔线，可按住上下拖动。</div>
 
   <!-- 分隔线 -->
   <div class="section-h needs-image">分隔线</div>
@@ -584,30 +584,58 @@ $('#addb').onclick = () => {
   afterEdit();
 };
 
-// 电脑端可直接拖动红线；手机端用 ↑ ↓ 按钮（避免与页面滚动冲突）
+// 红线拖动：电脑端用鼠标，手机和 iPad 用手指按住红线拖动；↑ ↓ 按钮仍然保留
 let drag = null;
 const cvEl = $('#preview');
-cvEl.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'mouse' || !state.srcCanvas) return;
+
+// 找到离手指/鼠标最近的红线；slopPx 为屏幕上的判定距离（手指比鼠标要大一些）
+function nearestLine(clientY, slopPx) {
   const r = cvEl.getBoundingClientRect();
   const k = state.H / r.height;
-  const sy = (e.clientY - r.top) * k;
+  const sy = (clientY - r.top) * k;
   let best = -1, bd = Infinity;
   state.bounds.forEach((y, i) => { const dd = Math.abs(y - sy); if (dd < bd) { bd = dd; best = i; } });
-  if (best >= 0 && bd < 12 * k) { drag = best; cvEl.setPointerCapture(e.pointerId); }
+  return bd < slopPx * k ? best : -1;
+}
+
+// 把第 i 条红线移动到屏幕位置 clientY，不越过相邻的线
+function moveLine(i, clientY) {
+  const r = cvEl.getBoundingClientRect();
+  const sy = Math.round((clientY - r.top) * state.H / r.height);
+  const lo = i > 0 ? state.bounds[i - 1] + 1 : 1;
+  const hi = i < state.bounds.length - 1 ? state.bounds[i + 1] - 1 : state.H - 1;
+  state.bounds[i] = Math.min(hi, Math.max(lo, sy));
+  renderPreview();
+}
+
+// 鼠标
+cvEl.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || !state.srcCanvas) return;
+  const i = nearestLine(e.clientY, 12);
+  if (i >= 0) { drag = i; cvEl.setPointerCapture(e.pointerId); }
 });
 cvEl.addEventListener('pointermove', e => {
-  if (drag === null) return;
-  const r = cvEl.getBoundingClientRect();
-  const sy = Math.round((e.clientY - r.top) * state.H / r.height);
-  const lo = drag > 0 ? state.bounds[drag - 1] + 1 : 1;
-  const hi = drag < state.bounds.length - 1 ? state.bounds[drag + 1] - 1 : state.H - 1;
-  state.bounds[drag] = Math.min(hi, Math.max(lo, sy));
-  renderPreview();
+  if (drag === null || e.pointerType !== 'mouse') return;
+  moveLine(drag, e.clientY);
 });
+
+// 手指（iPhone / iPad）：只有手指落在红线附近时才开始拖动，其余区域仍可正常滚动页面
+cvEl.addEventListener('touchstart', e => {
+  if (!state.srcCanvas || e.touches.length !== 1) return;
+  const i = nearestLine(e.touches[0].clientY, 28);
+  if (i >= 0) { drag = i; e.preventDefault(); }
+}, { passive: false });
+cvEl.addEventListener('touchmove', e => {
+  if (drag === null) return;
+  e.preventDefault();
+  moveLine(drag, e.touches[0].clientY);
+}, { passive: false });
+
 const endDrag = () => { if (drag !== null) { drag = null; afterEdit(); } };
 cvEl.addEventListener('pointerup', endDrag);
 cvEl.addEventListener('pointercancel', endDrag);
+cvEl.addEventListener('touchend', endDrag);
+cvEl.addEventListener('touchcancel', endDrag);
 
 // ---------- 输出 ----------
 async function buildOutputs() {
