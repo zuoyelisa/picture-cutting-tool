@@ -1,44 +1,44 @@
-# 长图切割工具（picture-cutting-tool）
+# Long Image Splitter (picture-cutting-tool)
 
 ![cover](images/cover.png)
 
-把手绘风格的长图（多个灰色故事块拼在一起）自动切成单张图片。每张四周使用同一宽度的白边，导出高分辨率 JPG，按 1、2、3… 顺序命名，方便按顺序上传到小红书等平台。
+Automatically cuts a long, hand-drawn image (several grey story blocks joined together) into single images. Each piece gets the same width of white border on all four sides, and is exported as a high-resolution JPG, numbered 1, 2, 3… in order, so they are easy to upload in sequence to platforms like Xiaohongshu.
 
-## 特点
+## Features
 
-- **单文件网页**：只有一个 `long-image-splitter.html`，无需安装、无需服务器。图片只在本机处理，不会上传。
-- **自动识别**：根据灰色卡片底色定位每一块，根据白色空白带确定分隔线，自动识别 2–6 张。
-- **统一白边**：白边以灰色卡片为基准向四边外加同一个像素值，四边一致。
-- **可手动微调**：分隔线可以用 ↑ ↓ 按钮移动、删除或新增；电脑端还可以直接拖动红线。
-- **原分辨率导出**：按整数像素 1:1 复制，不缩放，JPG 画质默认"最高"。
-- **多种导入方式**：点击选择、拖拽到窗口（电脑端），或在 iPhone / iPad 的 Safari 中选择相册图片。
-- **深色模式**：跟随系统设置自动切换。
+- **Single web page**: just one `long-image-splitter.html` file. No installation, no server. Images are processed only on your device and are never uploaded.
+- **Automatic detection**: finds each block from the grey card background, and sets the cut lines from the white gaps between them. Detects 2–6 pieces automatically.
+- **Even white border**: the border is added around the grey card by the same pixel value on all sides, so all four sides match.
+- **Manual fine-tuning**: cut lines can be moved with the ↑ ↓ buttons, deleted, or added; on desktop you can also drag the red lines directly.
+- **Original-resolution export**: copied at whole-pixel 1:1, with no scaling. JPG quality defaults to "Highest".
+- **Several ways to import**: click to choose, drag into the window (desktop), or pick from the photo library in Safari on iPhone / iPad.
+- **Dark mode**: follows the system setting automatically.
 
-## 使用方法
+## How to use
 
-1. 打开 `long-image-splitter.html`。电脑用浏览器，手机和 iPad 用 Safari。
-2. 导入长图：拖入窗口，或点击右上角"选择图片"。
-3. 查看预览：绿框是每张的灰色底范围，红线是分隔线。红字表示分隔线压在内容上，需要移开。
-4. 按需调整：
-   - **数量**：自动，或指定 2–6 张。
-   - **白边**：默认是图片宽度的 3.4%，可以按你的模板手动修改。
-   - **白色判定 / 灰色容差**：灰底颜色有偏差时调整。
-   - **最小分隔**：低于此高度的空白会被忽略。
-   - **画质**：最高或高。
-5. 保存：每张图下面有"保存这张"按钮。iPhone 和 iPad 上会弹出分享面板，选择"存储图像"即可进入相册。也可以点"一次分享全部"，但部分浏览器不支持多文件分享。
+1. Open `long-image-splitter.html`. Use a desktop browser on a computer, or Safari on iPhone and iPad.
+2. Import your long image: drag it into the window, or click "Choose image" at the top right.
+3. Check the preview: green boxes show the grey background area of each piece, and red lines are the cut lines. Red text means a cut line is over content and needs to be moved.
+4. Adjust as needed:
+   - **Count**: automatic, or set 2–6 pieces.
+   - **Border**: defaults to 3.4% of the image width; you can change it to match your template.
+   - **White threshold / grey tolerance**: adjust if the grey background colour is slightly off.
+   - **Minimum gap**: blank areas shorter than this height are ignored.
+   - **Quality**: Highest or High.
+5. Save: each image has a "Save this one" button below it. On iPhone and iPad a share sheet opens; choose "Save Image" to put it in your photos. You can also tap "Share all at once", but some browsers don't support sharing multiple files.
 
-## 注意事项
+## Notes
 
-- 浏览器对画布大小有限制（约 1600 万像素）。超过时会提示，请在源软件中导出更小的原图。
-- 手机浏览器无法静默存入相册，每次保存需要确认一次。
-- 灰色卡片之外的墨线会被裁掉，请确保内容画在灰色底之内。
-- 手绘的灰色边缘可能有 1–2 像素的起伏，白边会在这个范围内波动。
+- Browsers limit canvas size (about 16 million pixels). If your image is larger, you'll be warned; export a smaller original from your source software.
+- Mobile browsers can't save to the photo library silently, so each save needs one confirmation.
+- Ink lines outside the grey card are cropped away, so keep your content inside the grey background.
+- Hand-drawn grey edges may vary by 1–2 pixels, so the white border may vary within that range.
 
-## 技术说明
+## Technical details
 
-- 纯 HTML、CSS 和 JavaScript，使用 Canvas 处理图片。
-- 不依赖任何第三方库或服务。
+- Plain HTML, CSS and JavaScript, using Canvas to process images.
+- No third-party libraries or services.
 
-## 许可
+## License
 
 This work is licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
